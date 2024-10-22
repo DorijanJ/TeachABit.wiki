@@ -1,1 +1,1 @@
-Potrebno je razviti web aplikaciju koja će olakšati komunikaciju između predavača i korisnika. Sustav mora 
+.
