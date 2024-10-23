@@ -1,7 +1,7 @@
 # Programsko inženjerstvo ak.god 2023./2024
 # TeachABit
 
-Grupa: <G12.1>
+Grupa: G12.1
 
 Tim:
 | Članovi           | Uloge             |
