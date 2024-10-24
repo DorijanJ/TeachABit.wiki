@@ -1,7 +1,7 @@
 Workflow za git/github
 
 1. Otvaranje/dobivanje issuea za specificni task.
-2. Kada dobijete issue, otvorite novu granu klikom na "Create a branch for this issue" unutar stranice tog issuea.
+2. Kada dobijete issue, ako već ne postoji grana za njega otvorite novu granu klikom na "Create a branch for this issue" unutar stranice tog issuea.
 3. Runati "git pull" lokalno dok ste u dev grani.
 4. Runati "git checkout {ime_grane}" gdje je {ime_grane} ime grane koju ste napravili.
 5. Kada ste na toj grani možete krenuti raditi.
