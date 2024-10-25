@@ -5,7 +5,7 @@ Workflow za git/github
 3. Runati "git pull" lokalno dok ste u dev grani.
 4. Runati "git checkout {ime_grane}" gdje je {ime_grane} ime grane koju ste napravili.
 5. Kada ste na toj grani možete krenuti raditi.
-6. Kada nešto napravite runnajte "git add .", zatim "git commit -m {comment_message}" gdje je {commit_message} poruka koja objašnjava što je taj commit napravio. Neka taj commit message zapocinje velikim slovom i bude jedna ili više rečenica koje opisuju pitanje "što je ovaj commit napravio" npr. "Dodao google autentikaciju na backed". Ovo se također može odraditi unutar visual studio code pomoću njihovog izbornika gdje ne morate pisati git add. nego samo dodati commit message i stisnuti commit.
+6. Kada nešto napravite runnajte "git add .", zatim "git commit -m {comment_message}" gdje je {commit_message} poruka koja objašnjava što je taj commit napravio. Neka taj commit message zapocinje velikim slovom i bude jedna ili više rečenica koje opisuju pitanje "što je ovaj commit napravio ili dodao" npr. "Backend google autentikacija" ili "Popravio grešku pri dohvatu korisnika". Ovo se također može odraditi unutar visual studio code pomoću njihovog izbornika gdje ne morate pisati git add. nego samo dodati commit message i stisnuti commit.
 7. Nakon n commitova, runati "git push" ili "git push --set-upstream remote {ime_grane}" ako grana ne postoji na githubu.
 8. U github interfaceu unutar browsersa stvoriti pull request iz vaše grane u dev granu.
 9. Taj pull request se nakon reviewa mergea u dev granu i svi ga mogu vidjeti kada pullaju dev.
