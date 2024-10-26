@@ -1,0 +1,212 @@
+## Stvaranje modela (bez relacija) i ažuriranje baze podataka
+
+Primjer za model "TestModel":
+  - U folderu "TeachABit.Model/Model/{DomenaModela}" napraviti klasu "TestModel.cs" koja mora biti public.
+  - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Test pripada TestModel)
+  - Dodati polja u klasu, označiti primary key.
+```c#
+public class TestModel.cs
+{
+    [Key]
+    public int Id {get; set;}
+    public string Name {get; set;}
+}
+```
+  - Dodati DbSet u TeachABitContext.cs
+
+```c#
+public class TeachABitContext(DbContextOptions options) : IdentityDbContext<AppUser>(options)
+{
+    public DbSet<TestModel> TestModels {get; set;}
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+    }
+}
+```
+
+  - Stvoriti migration i ažurirati bazu (terminal pozicioniran u folder "TeachABit/src").
+  - Neka {ImeMigracije} bude kratki PascalCase opis promjene na bazi, ovdje bi primjer bio "AddedTestModel".
+
+```console
+dotnet ef migrations add {ImeMigracije} -s TeachABit.API -p TeachABit.Model
+dotnet ef database update -s TeachABit.API -p TeachABit.Model
+```
+
+## Stvaranje DTO-a
+
+Primjer za TestModelDto.cs:
+ - U folderu "TeachABit.Model/DTOs/{DomenaModela}" napraviti klasu TestModelDto.cs koja mora biti public.
+ - {DomenaModela} ima istu ulogu kao kod modela.
+ - Ova klasa sadrži sva polja koja se koriste pri komunikaciji sa frontendom. (npr. za model AppUser koji u sebi sadrži polje PasswordHash na frontend možemo vratiti AppUserDto koji ima samo polja Id, UserName i Email).
+```c#
+public class TestModelDto.cs
+{
+    public string Name {get; set;}
+}
+```
+## Repository layer
+ - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. UserRepository).
+ - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IUserRepository) kojeg će repozitorij implementirati.
+ - {DomenaRepozitorija} ima istu ulogu kao kod modela (ne mora nužno biti ista).
+
+Primjer za TestRepository.cs i ITestRepository:
+ - ITestRepository.cs
+    - svaka metoda će biti asinkrona jer radi sa bazom podataka pa vraća tip Task<>.
+    - metode repozitorij sloja **uvijek** rade s modelima a **nikad** s DTO klasama.
+```c#
+ public interface ITestRepository
+ {
+     Task<List<TestModel>> GetAllTestModels();
+     Task<TestModel> GetTestModel(int id);
+     Task<TestModel> CreateTestModel(TestModel testModel);
+     Task<TestModel> UpdateTestModel(TestModel testModel);
+     Task DeleteTestModel(int id);
+ }
+```
+ - TestRepository.cs
+    - svaki repozitorij mora kroz konstruktor stvoriti polje _context kako bi imao pristup bazi na sljedeći način:
+```c#
+ public class TestRepository(TeachABitContext context) : ITestRepository
+ {
+       private readonly TeachABitContext _context = context;
+
+       public async Task<List<TestModel>> GetAllTestModels()
+       {
+          return await _context.TestModels.ToListAsync();
+       }
+       // Vraća tip TestModel? jer postoji mogućnost vraćacanja null vrijednosti ako ne postoji podatak sa zadanim id-om.
+       public async Task<TestModel?> GetTestModel(int id)
+       {
+          return await _context.TestModels.FirstOrDefaultAsync(x => x.Id == id);
+       }
+       public async Task<TestModel> CreateTestModel(TestModel testModel)
+       {
+          TestModel createdModel = await _context.TestModels.AddAsync(testModel);
+          await _context.SaveChangesAsync();
+          return createdModel.Entity;
+       }
+       public async Task<TestModel> UpdateTestModel(TestModel testModel)
+       {
+          // Moram provjeriti najbolji način implementacije za update.
+          ...
+       }
+       public async Task DeleteTestModel(int id)
+       {
+          await _context.TestModels.Where(x => x.Id == id).ExecuteDeleteAsync();
+       }
+ }
+```
+
+## Mapping sa AutoMapper-om
+
+Ovaj dio ću naknadno dodati, ostale upute ovise o njemu pa ih nemojte još pokušavati implementirati.
+
+## Service layer
+ - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. UserService).
+ - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IUserService) kojeg će servis implementirati.
+ - {DomenaServisa} ima istu ulogu kao kod modela (ne mora nužno biti ista).
+
+Primjer za TestService.cs i ITestService:
+ - ITestService.cs
+    - svaka metoda koja poziva neku asinkronu metodu repozitorija mora biti asinkrona
+    - svaka metoda service sloja vraća tip ServiceResult ili ServiceResult<T> gdje je T neki DTO, lista DTO-a ili slično
+    - metode service sloja **uvijek** rade s DTO klasama, a **nikad** s modelima.
+    - zbog toga tip uvijek mora biti Task<ServiceResult<TipPodatkaKojiVraća>> ili Task<ServiceResult> ako metoda ne vraća podatke (bez Task ako ne poziva asinkrone metode).
+```c#
+ public interface ITestService
+ {
+     Task<ServiceResult<List<TestModelDto>> GetAllTestModels();
+     Task<ServiceResult<TestModelDto>> GetTestModel(int id);
+     Task<ServiceResult<TestModelDto>> CreateTestModel(TestModelDto testModel);
+     Task<ServiceResult<TestModelDto>> UpdateTestModel(TestModelDto testModel);
+     Task<ServiceResult> DeleteTestModel(int id);
+ }
+```
+ - TestRepository.cs
+    - svaki servis mora kroz konstruktor stvoriti polje _{domenaRepozitorija}Repository kako bi imao pristup repozitoriju na sljedeći način:
+```c#
+ public class TestService(ITestRepository testRepository) : ITestService
+ {
+       private readonly ITestRepository _testRepository = testRepository;
+
+       public async Task<ServiceResult<List<TestModelDto>>> GetAllTestModels()
+       {
+          List<TestModelDto> testModels = _mapper.Map<List<TestModelDto>>(await _testRepository.GetAllTestModels());
+          return ServiceResult<List<TestModelDto>>.Success(testModels);
+       }
+       public async Task<ServiceResult<TestModelDto>> GetTestModel(int id)
+       {
+          TestModelDto? testModel = _mapper.Map<TestModelDto>(await _testRepository.GetTestModel(id));
+          // Ovaj MessageDescriber još nije dodan u codebase
+          if(testModel == null) return ServiceResult<TestModelDto>.Failure(MessageDescriber.ItemNotFound());
+          return ServiceResult<TestModelDto>.Success(testModel);
+       }
+       public async Task<ServiceResult<TestModelDto>> CreateTestModel(TestModelDto testModel)
+       {
+          TestModelDto createdModel = _mapper.Map<TestModelDto>(await _testRepository.CreateTestModel(_mapper.Map<TestModel>(testModel)));
+          return ServiceResult<TestModelDto>.Success(createdModel);
+       }
+       public async Task<ServiceResult<TestModelDto>> UpdateTestModel(TestModelDto testModel)
+       {
+          // Moram provjeriti najbolji način implementacije za update.
+          ...
+       }
+       public async Task<ServiceResult> DeleteTestModel(int id)
+       {
+          await _testRepository.DeleteTestModel(id);
+          return ServiceResult.Success();
+       }
+ }
+```
+
+## Controller layer
+ - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. UserController.cs).
+ - {DomenaKontrolera} ima istu ulogu kao kod modela (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
+ - Uloga kontrolera je samo da poziva servis, on ne smije imati nikakvu takozvanu "poslovnu logiku".
+ - Svaki kontroler mora nasljeđivati BaseController
+ - Svaka metoda kontrolera vraća Task<IActionService> ili samo IActionService ako ne poziva asinkrone metode
+ - Vraćanje service resulta se obavlja sa metodom ControllerResult()
+
+Primjer za TestController.cs:
+
+```c#
+[ApiController]
+[Route("api/[controller]")]
+public class TestController(ITestService testService) : BaseController
+{
+    private readonly ITestService _testService = testService;
+
+    [HttpGet]
+    public async Task<IActionResult> GetAllTestModels()
+    {
+        return ControllerResult(await _testService.GetAllTestModels());
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetTestModel(int id)
+    {
+        return ControllerResult(await _testService.GetTestModel(id));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateTestModel(TestModelDto testModel)
+    {
+        return ControllerResult(await _testService.CreateTestModel(testModel));
+    }
+
+    [HttpPut]
+    public async Task<IActionResult> UpdateTestModel(TestModelDto testModel)
+    {
+        return ControllerResult(await _testService.UpdateTestModel(testModel));
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteTestModel(int id)
+    {
+        return ControllerResult(await _testService.DeleteTestModel(id));
+    }
+}
+```
+
