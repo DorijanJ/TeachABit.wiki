@@ -5,7 +5,7 @@ Primjer za model "TestModel":
   - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Test pripada TestModel)
   - Dodati polja u klasu, označiti primary key.
 ```c#
-public class TestModel.cs
+public class TestModel
 {
     [Key]
     public int Id {get; set;}
@@ -117,7 +117,7 @@ Primjer za TestService.cs i ITestService:
 ```c#
  public interface ITestService
  {
-     Task<ServiceResult<List<TestModelDto>> GetAllTestModels();
+     Task<ServiceResult<List<TestModelDto>>> GetAllTestModels();
      Task<ServiceResult<TestModelDto>> GetTestModel(int id);
      Task<ServiceResult<TestModelDto>> CreateTestModel(TestModelDto testModel);
      Task<ServiceResult<TestModelDto>> UpdateTestModel(TestModelDto testModel);
