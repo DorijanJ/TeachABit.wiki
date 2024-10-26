@@ -31,7 +31,7 @@ public class TeachABitContext(DbContextOptions options) : IdentityDbContext<AppU
 ```
 
   - Stvoriti migration i ažurirati bazu (terminal pozicioniran u folder "TeachABit/src").
-  - Neka {ImeMigracije} bude kratki PascalCase opis promjene na bazi, ovdje bi primjer bio "AddedTestModel".
+  - Neka {ImeMigracije} bude kratki PascalCase opis promjene na bazi, ovdje bi primjer bio "AddedZadatak".
 
 ```console
 dotnet ef migrations add {ImeMigracije} -s TeachABit.API -p TeachABit.Model
@@ -134,7 +134,7 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
   - Primjer korištenja
 
 ```c#
-   // zadatak je tipa Zadatak, ovo mapiranje je iz Zadatak u ZadatakDto.
+   // varijabla zadatak je tipa Zadatak, ovo mapiranje je iz Zadatak u ZadatakDto.
    ZadatakDto zadatakDto = _mapper.Map<ZadatakDto>(zadatak)
 ```
 
@@ -167,81 +167,81 @@ Primjer za ZadatakService.cs i IZadatakService:
        private readonly IZadatakRepository _zadatakRepository = zadatakRepository;
        private readonly IMapper _mapper = mapper;
 
-       public async Task<ServiceResult<List<TestModelDto>>> GetAllTestModels()
+       public async Task<ServiceResult<List<ZadatakDto>>> GetZadatakList()
        {
-          List<TestModelDto> testModels = _mapper.Map<List<TestModelDto>>(await _testRepository.GetAllTestModels());
-          return ServiceResult<List<TestModelDto>>.Success(testModels);
+          List<ZadatakDto> zadatci = _mapper.Map<List<ZadatakDto>>(await _testRepository.GetZadatakList());
+          return ServiceResult<List<ZadatakDto>>.Success(zadatci);
        }
-       public async Task<ServiceResult<TestModelDto>> GetTestModel(int id)
+       public async Task<ServiceResult<ZadatakDto>> GeZadatak(int id)
        {
-          TestModelDto? testModel = _mapper.Map<TestModelDto>(await _testRepository.GetTestModel(id));
+          ZadatakDto? zadatak = _mapper.Map<ZadatakDto>(await _zadatakRepository.GetZadatak(id));
           // Ovaj MessageDescriber još nije dodan u codebase
-          if(testModel == null) return ServiceResult<TestModelDto>.Failure(MessageDescriber.ItemNotFound());
-          return ServiceResult<TestModelDto>.Success(testModel);
+          if(zadatak == null) return ServiceResult<ZadatakDto>.Failure(MessageDescriber.ItemNotFound());
+          return ServiceResult<ZadatakDto>.Success(zadatak);
        }
-       public async Task<ServiceResult<TestModelDto>> CreateTestModel(TestModelDto testModel)
+       public async Task<ServiceResult<ZadatakDto>> CreateZadatak(ZadatakDto zadatak)
        {
-          TestModelDto createdModel = _mapper.Map<TestModelDto>(await _testRepository.CreateTestModel(_mapper.Map<TestModel>(testModel)));
-          return ServiceResult<TestModelDto>.Success(createdModel);
+          ZadatakDto createdZadatak = _mapper.Map<ZadatakDto>(await _zadatakRepository.CreateZadatak(_mapper.Map<Zadatak>(zadatak)));
+          return ServiceResult<ZadatakDto>.Success(createdZadatak);
        }
-       public async Task<ServiceResult<TestModelDto>> UpdateTestModel(TestModelDto testModel)
+       public async Task<ServiceResult<ZadatakDto>> UpdateZadatak(ZadatakDto zadatak)
        {
           // Moram provjeriti najbolji način implementacije za update.
           ...
        }
-       public async Task<ServiceResult> DeleteTestModel(int id)
+       public async Task<ServiceResult> DeleteZadatak(int id)
        {
-          await _testRepository.DeleteTestModel(id);
+          await _zadatakRepository.DeleteZadatak(id);
           return ServiceResult.Success();
        }
  }
 ```
 
 ## Controller layer
- - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. UserController.cs).
+ - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. ZadatakController.cs).
  - {DomenaKontrolera} ima istu ulogu kao kod modela (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
  - Uloga kontrolera je samo da poziva servis, on ne smije imati nikakvu takozvanu "poslovnu logiku".
  - Svaki kontroler mora nasljeđivati BaseController
  - Svaka metoda kontrolera vraća Task<IActionService> ili samo IActionService ako ne poziva asinkrone metode
  - Vraćanje service resulta se obavlja sa metodom ControllerResult()
 
-Primjer za TestController.cs:
+Primjer za ZadatakController.cs:
 
 ```c#
 [ApiController]
 [Route("api/[controller]")]
-public class TestController(ITestService testService) : BaseController
+public class ZadatakController(IZadatakService zadatakService) : BaseController
 {
-    private readonly ITestService _testService = testService;
+    private readonly IZadatakService _zadatakService = zadatakService;
 
     [HttpGet]
-    public async Task<IActionResult> GetAllTestModels()
+    public async Task<IActionResult> GetZadatakList()
     {
-        return ControllerResult(await _testService.GetAllTestModels());
+        return ControllerResult(await _zadatakService.GetZadatakList());
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetTestModel(int id)
+    public async Task<IActionResult> GetZadatak(int id)
     {
-        return ControllerResult(await _testService.GetTestModel(id));
+        return ControllerResult(await _zadatakService.GetZadatak(id));
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateTestModel(TestModelDto testModel)
+    public async Task<IActionResult> CreateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _testService.CreateTestModel(testModel));
+        return ControllerResult(await _zadatakService.CreateZadatak(zadatak));
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateTestModel(TestModelDto testModel)
+    public async Task<IActionResult> UpdateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _testService.UpdateTestModel(testModel));
+        return ControllerResult(await _zadatakService.UpdateZadatak(zadatak));
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteTestModel(int id)
+    public async Task<IActionResult> DeleteZadatak(int id)
     {
-        return ControllerResult(await _testService.DeleteTestModel(id));
+        return ControllerResult(await _zadatakService.DeleteZadatak(id));
     }
 }
 ```
