@@ -21,7 +21,7 @@ public class Zadatak
 ```c#
 public class TeachABitContext(DbContextOptions options) : IdentityDbContext<AppUser>(options)
 {
-    public DbSet<TestModel> Zadatci {get; set;}
+    public DbSet<Zadatak> Zadatci {get; set;}
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -155,7 +155,7 @@ Primjer za ZadatakService.cs i IZadatakService:
      Task<ServiceResult<List<ZadatakDto>>> GetZadatakList();
      Task<ServiceResult<ZadatakDto>> GetZadatak(int id);
      Task<ServiceResult<ZadatakDto>> CreateZadatak(ZadatakDto zadatak);
-     Task<ServiceResult<ZadatakDto>> UpdateTestModel(ZadatakDto zadatak);
+     Task<ServiceResult<ZadatakDto>> UpdateZadatak(ZadatakDto zadatak);
      Task<ServiceResult> DeleteZadatak(int id);
  }
 ```
