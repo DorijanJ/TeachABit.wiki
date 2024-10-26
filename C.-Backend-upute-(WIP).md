@@ -1,25 +1,27 @@
 ## Stvaranje modela (bez relacija) i ažuriranje baze podataka
 
-Primjer za model "TestModel":
-  - U folderu "TeachABit.Model/Model/{DomenaModela}" napraviti klasu "TestModel.cs" koja mora biti public.
-  - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Test pripada TestModel)
+Primjer za model nazvan "Zadatak":
+  - U folderu "TeachABit.Model/Model/{DomenaModela}" napraviti klasu "Zadatak.cs" koja mora biti public.
+  - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Zadatak pripada Zadatak)
   - Neka imena modela i imena domene uvijek budu hrvatske riječi u jednini bez dijakritičkih znakova (npr. Tecaj, Radionica)
   - Dodati polja u klasu, označiti primary key.
   - Neka polja budu riječi na hrvatskom sa istim pravilima kao ime modela.
+  - Označiti klasu sa Table, ime tablice je isto kao ime modela.
 ```c#
-public class TestModel
+[Table("Zadatak")]
+public class Zadatak
 {
     [Key]
     public int Id {get; set;}
     public string Naziv {get; set;}
 }
 ```
-  - Dodati DbSet u TeachABitContext.cs
+  - Dodati DbSet u TeachABitContext.cs. Neka se DbSet zove isto kao model ali u množini.
 
 ```c#
 public class TeachABitContext(DbContextOptions options) : IdentityDbContext<AppUser>(options)
 {
-    public DbSet<TestModel> TestModels {get; set;}
+    public DbSet<TestModel> Zadatci {get; set;}
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -38,93 +40,93 @@ dotnet ef database update -s TeachABit.API -p TeachABit.Model
 
 ## Stvaranje DTO-a
 
-Primjer za TestModelDto.cs:
- - U folderu "TeachABit.Model/DTOs/{DomenaModela}" napraviti klasu TestModelDto.cs koja mora biti public.
+Primjer za ZadatakDto.cs:
+ - U folderu "TeachABit.Model/DTOs/{DomenaModela}" napraviti klasu ZadatakDto.cs koja mora biti public.
  - {DomenaModela} ima istu ulogu kao kod modela.
  - Ova klasa sadrži sva polja koja se koriste pri komunikaciji sa frontendom. (npr. za model AppUser koji u sebi sadrži polje PasswordHash na frontend možemo vratiti AppUserDto koji ima samo polja Id, UserName i Email).
 ```c#
-public class TestModelDto.cs
+public class ZadatakDto.cs
 {
-    public string Name {get; set;}
+    public string Naziv {get; set;}
 }
 ```
 ## Repository layer
- - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. UserRepository).
- - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IUserRepository) kojeg će repozitorij implementirati.
+ - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. TecajRepository).
+ - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IZadatakRepository) kojeg će repozitorij implementirati.
  - {DomenaRepozitorija} ima istu ulogu kao kod modela (ne mora nužno biti ista).
 
-Primjer za TestRepository.cs i ITestRepository:
- - ITestRepository.cs
+Primjer za ZadatakRepository.cs i IZadatakRepository.cs:
+ - IZadatakRepository.cs
     - svaka metoda će biti asinkrona jer radi sa bazom podataka pa vraća tip Task<>.
     - metode repozitorij sloja **uvijek** rade s modelima a **nikad** s DTO klasama.
 ```c#
- public interface ITestRepository
+ public interface IZadatakRepository
  {
-     Task<List<TestModel>> GetAllTestModels();
-     Task<TestModel> GetTestModel(int id);
-     Task<TestModel> CreateTestModel(TestModel testModel);
-     Task<TestModel> UpdateTestModel(TestModel testModel);
-     Task DeleteTestModel(int id);
+     Task<List<Zadatak>> GetZadatakList();
+     Task<Zadatak> GetZadatak(int id);
+     Task<Zadatak> CreateZadatak(Zadatak zadatak);
+     Task<Zadatak> UpdateZadatak(Zadatak zadatak);
+     Task DeleteZadatak(int id);
  }
 ```
  - TestRepository.cs
     - svaki repozitorij mora kroz konstruktor stvoriti polje _context kako bi imao pristup bazi na sljedeći način:
 ```c#
- public class TestRepository(TeachABitContext context) : ITestRepository
+ public class ZadatakRepository(TeachABitContext context) : IZadatakRepository
  {
        private readonly TeachABitContext _context = context;
 
-       public async Task<List<TestModel>> GetAllTestModels()
+       public async Task<List<Zadatak>> GetZadatakList()
        {
-          return await _context.TestModels.ToListAsync();
+          return await _context.Zadatci.ToListAsync();
        }
-       // Vraća tip TestModel? jer postoji mogućnost vraćacanja null vrijednosti ako ne postoji podatak sa zadanim id-om.
-       public async Task<TestModel?> GetTestModel(int id)
+       // Vraća tip Zadatak? jer postoji mogućnost vraćacanja null vrijednosti ako ne postoji podatak sa zadanim id-om.
+       public async Task<Zadatak?> GetZadatak(int id)
        {
-          return await _context.TestModels.FirstOrDefaultAsync(x => x.Id == id);
+          return await _context.Zadatak.FirstOrDefaultAsync(x => x.Id == id);
        }
-       public async Task<TestModel> CreateTestModel(TestModel testModel)
+       public async Task<Zadatak> CreateZadatak(Zadatak zadatak)
        {
-          TestModel createdModel = await _context.TestModels.AddAsync(testModel);
+          Zadatak createdZadatak = await _context.Zadatci.AddAsync(zadatak);
           await _context.SaveChangesAsync();
-          return createdModel.Entity;
+          return createdZadatak.Entity;
        }
-       public async Task<TestModel> UpdateTestModel(TestModel testModel)
+       public async Task<Zadatak> UpdateZadatak(Zadatak zadatak)
        {
           // Moram provjeriti najbolji način implementacije za update.
           ...
        }
-       public async Task DeleteTestModel(int id)
+       public async Task DeleteZadatak(int id)
        {
-          await _context.TestModels.Where(x => x.Id == id).ExecuteDeleteAsync();
+          await _context.Zadatci.Where(x => x.Id == id).ExecuteDeleteAsync();
        }
  }
 ```
 
 ## Korištenje novih repozitorija ili servisa u drugim servisima i kontrolerima
 
- - Ovo je samo registracija dependencya, nakon ovoga se repozitorij/servis mora predati u konstruktor klase u kojoj ga želimo koristi, ovo je pokazano na primjeru izrade servisa koji koristi naš TestRepository u idućim točkama.
+ - Ovo je samo registracija dependencya, nakon ovoga se repozitorij/servis mora predati u konstruktor klase u kojoj ga želimo koristi, ovo je pokazano na primjeru izrade servisa koji koristi naš ZadatakRepository u idućim točkama.
  - Kako bi omogućili korištenje novog repozitorija/servisa u drugim klasama, moramo ga registrirati u datoteku "TeachABit.API/Configurations/DependencyRegistraion.cs" na sljedeći način:
 
 ```c#
-   services.AddScoped<ITestRepository, TestRepository>();
+   services.AddScoped<IZadatakRepository, ZadatakRepository>();
 ```
 
 ## Mapping sa AutoMapper-om
 
  - Automapper koristimo za prijelaz iz modela u DTO i obratno.
 
-Primjer dodavanje postavke mapiranja za TestModel -> TestModelDto i obratno (Datoteka TeachABit.Model/Mapping/AutoMapperProfile)
+Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datoteka TeachABit.Model/Mapping/AutoMapperProfile)
 
 ```c#
-    // Ovime se mapiraju sva polja koja postoje u obe klase!, za naš primjer to je samo polje Name.
-    CreateMap<TestModel, TestModelDto>().ReverseMap();
+    // Ovime se mapiraju sva polja koja postoje u obe klase!, za naš primjer to je samo polje Naziv.
+    CreateMap<Zadatak, ZadatakDto>().ReverseMap();
 ```
 
   - Kako bi koristili AutoMapper u nekom servisu predajemo ga preko konstruktora.
 
 ```c#
-   public class TestService (IMapper mapper) : ITestService
+   public class ZadatakService (IMapper mapper) : IZadatakService
    {
        private readonly IMapper _mapper = mapper;
    }
@@ -132,37 +134,37 @@ Primjer dodavanje postavke mapiranja za TestModel -> TestModelDto i obratno (Dat
   - Primjer korištenja
 
 ```c#
-   // testModel je tipa TestModel, ovo mapiranje je iz TestModel u TestModelDto.
-   TestModelDto testModelDto = _mapper.Map<TestModelDto>(testModel)
+   // zadatak je tipa Zadatak, ovo mapiranje je iz Zadatak u ZadatakDto.
+   ZadatakDto zadatakDto = _mapper.Map<ZadatakDto>(zadatak)
 ```
 
 ## Service layer
- - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. UserService).
- - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IUserService) kojeg će servis implementirati.
+ - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatakService).
+ - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatakService) kojeg će servis implementirati.
  - {DomenaServisa} ima istu ulogu kao kod modela (ne mora nužno biti ista).
 
-Primjer za TestService.cs i ITestService:
- - ITestService.cs
+Primjer za ZadatakService.cs i IZadatakService:
+ - IZadatakService.cs
     - svaka metoda koja poziva neku asinkronu metodu repozitorija mora biti asinkrona
     - svaka metoda service sloja vraća tip ServiceResult ili ServiceResult<T> gdje je T neki DTO, lista DTO-a ili slično
     - metode service sloja **uvijek** rade s DTO klasama, a **nikad** s modelima.
     - zbog toga tip uvijek mora biti Task<ServiceResult<TipPodatkaKojiVraća>> ili Task<ServiceResult> ako metoda ne vraća podatke (bez Task ako ne poziva asinkrone metode).
 ```c#
- public interface ITestService
+ public interface IZadatakService
  {
-     Task<ServiceResult<List<TestModelDto>>> GetAllTestModels();
-     Task<ServiceResult<TestModelDto>> GetTestModel(int id);
-     Task<ServiceResult<TestModelDto>> CreateTestModel(TestModelDto testModel);
-     Task<ServiceResult<TestModelDto>> UpdateTestModel(TestModelDto testModel);
-     Task<ServiceResult> DeleteTestModel(int id);
+     Task<ServiceResult<List<ZadatakDto>>> GetZadatakList();
+     Task<ServiceResult<ZadatakDto>> GetZadatak(int id);
+     Task<ServiceResult<ZadatakDto>> CreateZadatak(ZadatakDto zadatak);
+     Task<ServiceResult<ZadatakDto>> UpdateTestModel(ZadatakDto zadatak);
+     Task<ServiceResult> DeleteZadatak(int id);
  }
 ```
- - TestRepository.cs
+ - ZadatakService.cs
     - svaki servis mora kroz konstruktor stvoriti polje _{domenaRepozitorija}Repository kako bi imao pristup repozitoriju na sljedeći način:
 ```c#
- public class TestService(ITestRepository testRepository, IMapper mapper) : ITestService
+ public class ZadatakService(IZadatakRepository zadatakRepository, IMapper mapper) : IZadatakService
  {
-       private readonly ITestRepository _testRepository = testRepository;
+       private readonly IZadatakRepository _zadatakRepository = zadatakRepository;
        private readonly IMapper _mapper = mapper;
 
        public async Task<ServiceResult<List<TestModelDto>>> GetAllTestModels()
