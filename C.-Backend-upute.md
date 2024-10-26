@@ -99,9 +99,40 @@ Primjer za TestRepository.cs i ITestRepository:
  }
 ```
 
+## Korištenje novih repozitorija ili servisa u drugim servisima i kontrolerima
+
+ - Ovo je samo registracija dependencya, nakon ovoga se repozitorij/servis mora predati u konstruktor klase u kojoj ga želimo koristi, ovo je pokazano na primjeru izrade servisa koji koristi naš TestRepository u idućim točkama.
+ - Kako bi omogućili korištenje novog repozitorija/servisa u drugim klasama, moramo ga registrirati u datoteku "TeachABit.API/Configurations/DependencyRegistraion.cs" na sljedeći način:
+
+```c#
+   services.AddScoped<ITestRepository, TestRepository>();
+```
+
 ## Mapping sa AutoMapper-om
 
-Ovaj dio ću naknadno dodati, ostale upute ovise o njemu pa ih nemojte još pokušavati implementirati.
+ - Automapper koristimo za prijelaz iz modela u DTO i obratno.
+
+Primjer dodavanje postavke mapiranja za TestModel -> TestModelDto i obratno (Datoteka TeachABit.Model/Mapping/AutoMapperProfile)
+
+```c#
+    // Ovime se mapiraju sva polja koja postoje u obe klase!, za naš primjer to je samo polje Name.
+    CreateMap<TestModel, TestModelDto>().ReverseMap();
+```
+
+  - Kako bi koristili AutoMapper u nekom servisu predajemo ga preko konstruktora.
+
+```c#
+   public class TestService (IMapper mapper) : ITestService
+   {
+       private readonly IMapper _mapper = mapper;
+   }
+```
+  - Primjer korištenja
+
+```c#
+   // testModel je tipa TestModel, ovo mapiranje je iz TestModel u TestModelDto.
+   TestModelDto testModelDto = _mapper.Map<TestModelDto>(testModel)
+```
 
 ## Service layer
  - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. UserService).
@@ -127,9 +158,10 @@ Primjer za TestService.cs i ITestService:
  - TestRepository.cs
     - svaki servis mora kroz konstruktor stvoriti polje _{domenaRepozitorija}Repository kako bi imao pristup repozitoriju na sljedeći način:
 ```c#
- public class TestService(ITestRepository testRepository) : ITestService
+ public class TestService(ITestRepository testRepository, IMapper mapper) : ITestService
  {
        private readonly ITestRepository _testRepository = testRepository;
+       private readonly IMapper _mapper = mapper;
 
        public async Task<ServiceResult<List<TestModelDto>>> GetAllTestModels()
        {
