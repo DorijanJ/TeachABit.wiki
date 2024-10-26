@@ -3,13 +3,15 @@
 Primjer za model "TestModel":
   - U folderu "TeachABit.Model/Model/{DomenaModela}" napraviti klasu "TestModel.cs" koja mora biti public.
   - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Test pripada TestModel)
+  - Neka imena modela i imena domene uvijek budu hrvatske riječi u jednini bez dijakritičkih znakova (npr. Tecaj, Radionica)
   - Dodati polja u klasu, označiti primary key.
+  - Neka polja budu riječi na hrvatskom sa istim pravilima kao ime modela.
 ```c#
 public class TestModel
 {
     [Key]
     public int Id {get; set;}
-    public string Name {get; set;}
+    public string Naziv {get; set;}
 }
 ```
   - Dodati DbSet u TeachABitContext.cs
