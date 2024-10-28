@@ -105,7 +105,7 @@ Primjer za ZadatciRepository.cs i IZadatciRepository.cs:
 
 ## Korištenje novih repozitorija ili servisa u drugim servisima i kontrolerima
 
- - Ovo je samo registracija dependencya, nakon ovoga se repozitorij/servis mora predati u konstruktor klase u kojoj ga želimo koristi, ovo je pokazano na primjeru izrade servisa koji koristi naš ZadatakRepository u idućim točkama.
+ - Ovo je samo registracija dependencya, nakon ovoga se repozitorij/servis mora predati u konstruktor klase u kojoj ga želimo koristi, ovo je pokazano na primjeru izrade servisa koji koristi naš ZadatciRepository u idućim točkama.
  - Kako bi omogućili korištenje novog repozitorija/servisa u drugim klasama, moramo ga registrirati u datoteku "TeachABit.API/Configurations/DependencyRegistraion.cs" na sljedeći način:
 
 ```c#
@@ -139,7 +139,7 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
 ```
 
 ## Service layer
- - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatakService).
+ - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatciService).
  - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatakService) kojeg će servis implementirati.
  - {DomenaServisa} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
 
@@ -198,7 +198,7 @@ Primjer za ZadatciService.cs i IZadatciService:
 ```
 
 ## Controller layer
- - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. ZadatakController.cs).
+ - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. ZadatciController.cs).
  - {DomenaKontrolera} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
  - Uloga kontrolera je samo da poziva servis, on ne smije imati nikakvu takozvanu "poslovnu logiku".
  - Svaki kontroler mora nasljeđivati BaseController
