@@ -11,7 +11,7 @@ Tim:
 | Ivan Mitar        | Frontend          |
 | Dino Gabrić       | Frontend          |
 | Martin Vidmar     | Frontend, Dizajn  |
-| Mateo Tojić       | Backend           |
+| Mateo Toić        | Backend           |
 | Tomislav Sesar    | Backend           |
 
 Nastavnik: Vlado Sruk
