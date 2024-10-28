@@ -53,14 +53,14 @@ public class ZadatakDto.cs
 ## Repository layer
  - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. TecajRepository).
  - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IZadatakRepository) kojeg će repozitorij implementirati.
- - {DomenaRepozitorija} ima istu ulogu kao kod modela (ne mora nužno biti ista).
+ - {DomenaRepozitorija} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
 
-Primjer za ZadatakRepository.cs i IZadatakRepository.cs:
- - IZadatakRepository.cs
+Primjer za ZadatciRepository.cs i IZadatciRepository.cs:
+ - IZadatciRepository.cs
     - svaka metoda će biti asinkrona jer radi sa bazom podataka pa vraća tip Task<>.
     - metode repozitorij sloja **uvijek** rade s modelima a **nikad** s DTO klasama.
 ```c#
- public interface IZadatakRepository
+ public interface IZadatciRepository
  {
      Task<List<Zadatak>> GetZadatakList();
      Task<Zadatak> GetZadatak(int id);
@@ -69,10 +69,10 @@ Primjer za ZadatakRepository.cs i IZadatakRepository.cs:
      Task DeleteZadatak(int id);
  }
 ```
- - TestRepository.cs
+ - ZadatciRepository.cs
     - svaki repozitorij mora kroz konstruktor stvoriti polje _context kako bi imao pristup bazi na sljedeći način:
 ```c#
- public class ZadatakRepository(TeachABitContext context) : IZadatakRepository
+ public class ZadatciRepository(TeachABitContext context) : IZadatciRepository
  {
        private readonly TeachABitContext _context = context;
 
@@ -109,7 +109,7 @@ Primjer za ZadatakRepository.cs i IZadatakRepository.cs:
  - Kako bi omogućili korištenje novog repozitorija/servisa u drugim klasama, moramo ga registrirati u datoteku "TeachABit.API/Configurations/DependencyRegistraion.cs" na sljedeći način:
 
 ```c#
-   services.AddScoped<IZadatakRepository, ZadatakRepository>();
+   services.AddScoped<IZadatciRepository, ZadatciRepository>();
 ```
 
 ## Mapping sa AutoMapper-om
@@ -126,7 +126,7 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
   - Kako bi koristili AutoMapper u nekom servisu predajemo ga preko konstruktora.
 
 ```c#
-   public class ZadatakService (IMapper mapper) : IZadatakService
+   public class ZadatciService (IMapper mapper) : IZadatciService
    {
        private readonly IMapper _mapper = mapper;
    }
@@ -141,16 +141,16 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
 ## Service layer
  - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatakService).
  - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatakService) kojeg će servis implementirati.
- - {DomenaServisa} ima istu ulogu kao kod modela (ne mora nužno biti ista).
+ - {DomenaServisa} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
 
-Primjer za ZadatakService.cs i IZadatakService:
- - IZadatakService.cs
+Primjer za ZadatciService.cs i IZadatciService:
+ - IZadatciService.cs
     - svaka metoda koja poziva neku asinkronu metodu repozitorija mora biti asinkrona
     - svaka metoda service sloja vraća tip ServiceResult ili ServiceResult<T> gdje je T neki DTO, lista DTO-a ili slično
     - metode service sloja **uvijek** rade s DTO klasama, a **nikad** s modelima.
     - zbog toga tip uvijek mora biti Task<ServiceResult<TipPodatkaKojiVraća>> ili Task<ServiceResult> ako metoda ne vraća podatke (bez Task ako ne poziva asinkrone metode).
 ```c#
- public interface IZadatakService
+ public interface IZadatciService
  {
      Task<ServiceResult<List<ZadatakDto>>> GetZadatakList();
      Task<ServiceResult<ZadatakDto>> GetZadatak(int id);
@@ -159,29 +159,29 @@ Primjer za ZadatakService.cs i IZadatakService:
      Task<ServiceResult> DeleteZadatak(int id);
  }
 ```
- - ZadatakService.cs
+ - ZadatciService.cs
     - svaki servis mora kroz konstruktor stvoriti polje _{domenaRepozitorija}Repository kako bi imao pristup repozitoriju na sljedeći način:
 ```c#
- public class ZadatakService(IZadatakRepository zadatakRepository, IMapper mapper) : IZadatakService
+ public class ZadatciService(IZadatciRepository zadatciRepository, IMapper mapper) : IZadatciService
  {
-       private readonly IZadatakRepository _zadatakRepository = zadatakRepository;
+       private readonly IZadatciRepository _zadatciRepository = zadatciRepository;
        private readonly IMapper _mapper = mapper;
 
        public async Task<ServiceResult<List<ZadatakDto>>> GetZadatakList()
        {
-          List<ZadatakDto> zadatci = _mapper.Map<List<ZadatakDto>>(await _testRepository.GetZadatakList());
+          List<ZadatakDto> zadatci = _mapper.Map<List<ZadatakDto>>(await _zadatciRepository.GetZadatakList());
           return ServiceResult<List<ZadatakDto>>.Success(zadatci);
        }
        public async Task<ServiceResult<ZadatakDto>> GeZadatak(int id)
        {
-          ZadatakDto? zadatak = _mapper.Map<ZadatakDto>(await _zadatakRepository.GetZadatak(id));
+          ZadatakDto? zadatak = _mapper.Map<ZadatakDto>(await _zadatciRepository.GetZadatak(id));
           // Ovaj MessageDescriber još nije dodan u codebase
           if(zadatak == null) return ServiceResult<ZadatakDto>.Failure(MessageDescriber.ItemNotFound());
           return ServiceResult<ZadatakDto>.Success(zadatak);
        }
        public async Task<ServiceResult<ZadatakDto>> CreateZadatak(ZadatakDto zadatak)
        {
-          ZadatakDto createdZadatak = _mapper.Map<ZadatakDto>(await _zadatakRepository.CreateZadatak(_mapper.Map<Zadatak>(zadatak)));
+          ZadatakDto createdZadatak = _mapper.Map<ZadatakDto>(await _zadatciRepository.CreateZadatak(_mapper.Map<Zadatak>(zadatak)));
           return ServiceResult<ZadatakDto>.Success(createdZadatak);
        }
        public async Task<ServiceResult<ZadatakDto>> UpdateZadatak(ZadatakDto zadatak)
@@ -191,7 +191,7 @@ Primjer za ZadatakService.cs i IZadatakService:
        }
        public async Task<ServiceResult> DeleteZadatak(int id)
        {
-          await _zadatakRepository.DeleteZadatak(id);
+          await _zadatciRepository.DeleteZadatak(id);
           return ServiceResult.Success();
        }
  }
@@ -199,49 +199,49 @@ Primjer za ZadatakService.cs i IZadatakService:
 
 ## Controller layer
  - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. ZadatakController.cs).
- - {DomenaKontrolera} ima istu ulogu kao kod modela (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
+ - {DomenaKontrolera} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
  - Uloga kontrolera je samo da poziva servis, on ne smije imati nikakvu takozvanu "poslovnu logiku".
  - Svaki kontroler mora nasljeđivati BaseController
  - Svaka metoda kontrolera vraća Task<IActionService> ili samo IActionService ako ne poziva asinkrone metode
  - Vraćanje service resulta se obavlja sa metodom ControllerResult()
 
-Primjer za ZadatakController.cs:
+Primjer za ZadatciController.cs:
 
 ```c#
 [ApiController]
 [Route("api/[controller]")]
-public class ZadatakController(IZadatakService zadatakService) : BaseController
+public class ZadatciController(IZadatciService zadatciService) : BaseController
 {
-    private readonly IZadatakService _zadatakService = zadatakService;
+    private readonly IZadatciService _zadatciService = zadatciService;
 
     [HttpGet]
     public async Task<IActionResult> GetZadatakList()
     {
-        return ControllerResult(await _zadatakService.GetZadatakList());
+        return ControllerResult(await _zadatciService.GetZadatakList());
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetZadatak(int id)
     {
-        return ControllerResult(await _zadatakService.GetZadatak(id));
+        return ControllerResult(await _zadatciService.GetZadatak(id));
     }
 
     [HttpPost]
     public async Task<IActionResult> CreateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _zadatakService.CreateZadatak(zadatak));
+        return ControllerResult(await _zadatciService.CreateZadatak(zadatak));
     }
 
     [HttpPut]
     public async Task<IActionResult> UpdateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _zadatakService.UpdateZadatak(zadatak));
+        return ControllerResult(await _zadatciService.UpdateZadatak(zadatak));
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteZadatak(int id)
     {
-        return ControllerResult(await _zadatakService.DeleteZadatak(id));
+        return ControllerResult(await _zadatciService.DeleteZadatak(id));
     }
 }
 ```
