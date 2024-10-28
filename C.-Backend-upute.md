@@ -140,7 +140,7 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
 
 ## Service layer
  - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatciService).
- - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatakService) kojeg će servis implementirati.
+ - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatciService) kojeg će servis implementirati.
  - {DomenaServisa} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
 
 Primjer za ZadatciService.cs i IZadatciService:
