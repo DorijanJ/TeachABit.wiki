@@ -5,3 +5,4 @@
 | 0.3  | Stvorena stranica "Specifikacija programske potpore" | Dorijan Jančić | 23.10.2024 |
 | 0.4  | Stvorena stranica "Popis literature" | Dorijan Jančić | 23.10.2024 |
 | 0.5  | Stvorena stranica "Prikaz aktivnosti grupe" | Dorijan Jančić | 23.10.2024 |
+| 0.6  | Stvoren stranica "Backend upute" | Matej Jurišić | 28.10.2023 |
