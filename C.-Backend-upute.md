@@ -52,7 +52,7 @@ public class ZadatakDto.cs
 ```
 ## Repository layer
  - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. TecajRepository).
- - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IZadatakRepository) kojeg će repozitorij implementirati.
+ - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IZadatciRepository) kojeg će repozitorij implementirati.
  - {DomenaRepozitorija} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
 
 Primjer za ZadatciRepository.cs i IZadatciRepository.cs:
