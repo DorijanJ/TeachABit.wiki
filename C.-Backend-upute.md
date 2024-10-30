@@ -217,31 +217,31 @@ public class ZadatciController(IZadatciService zadatciService) : BaseController
     [HttpGet]
     public async Task<IActionResult> GetZadatakList()
     {
-        return ControllerResult(await _zadatciService.GetZadatakList());
+        return GetControllerResult(await _zadatciService.GetZadatakList());
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetZadatak(int id)
     {
-        return ControllerResult(await _zadatciService.GetZadatak(id));
+        return GetControllerResult(await _zadatciService.GetZadatak(id));
     }
 
     [HttpPost]
     public async Task<IActionResult> CreateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _zadatciService.CreateZadatak(zadatak));
+        return GetControllerResult(await _zadatciService.CreateZadatak(zadatak));
     }
 
     [HttpPut]
     public async Task<IActionResult> UpdateZadatak(ZadatakDto zadatak)
     {
-        return ControllerResult(await _zadatciService.UpdateZadatak(zadatak));
+        return GetControllerResult(await _zadatciService.UpdateZadatak(zadatak));
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteZadatak(int id)
     {
-        return ControllerResult(await _zadatciService.DeleteZadatak(id));
+        return GetControllerResult(await _zadatciService.DeleteZadatak(id));
     }
 }
 ```
