@@ -1,11 +1,15 @@
+## Općenito
+
+Koristiti block scoped namespace (Use block-scoped namespace)
+
 ## Stvaranje modela (bez relacija) i ažuriranje baze podataka
 
 Primjer za model nazvan "Zadatak":
   - U folderu "TeachABit.Model/Model/{DomenaModela}" napraviti klasu "Zadatak.cs" koja mora biti public.
   - Neka je {DomenaModela} ime domene kojoj pripada neki model, ovo je čisto zbog bolje preglednosti Model foldera. (npr. u domenu Forum pripadaju modeli ForumPost, ForumPostComment, a u domenu Zadatak pripada Zadatak)
-  - Neka imena modela i imena domene uvijek budu hrvatske riječi u jednini bez dijakritičkih znakova (npr. Tecaj, Radionica)
+  - Neka imena modela i imena domene uvijek budu hrvatske riječi u **množini** bez dijakritičkih znakova (npr. Tecajevi, Radionice)
   - Dodati polja u klasu, označiti primary key.
-  - Neka polja budu riječi na hrvatskom sa istim pravilima kao ime modela.
+  - Neka polja budu riječi na hrvatskom u jednini.
   - Označiti klasu sa Table, ime tablice je isto kao ime modela.
 ```c#
 [Table("Zadatak")]
@@ -31,7 +35,7 @@ public class TeachABitContext(DbContextOptions options) : IdentityDbContext<AppU
 ```
 
   - Stvoriti migration i ažurirati bazu (terminal pozicioniran u folder "TeachABit/src").
-  - Neka {ImeMigracije} bude kratki PascalCase opis promjene na bazi, ovdje bi primjer bio "AddedZadatak".
+  - Neka {ImeMigracije} bude kratki PascalCase opis promjene na bazi, ovdje bi primjer bio "DodaoZadatak".
 
 ```console
 dotnet ef migrations add {ImeMigracije} -s TeachABit.API -p TeachABit.Model
@@ -53,7 +57,7 @@ public class ZadatakDto.cs
 ## Repository layer
  - Unutar foldera "TeachABit.Repository/Repositories/{DomenaRepozitorija}" napraviti klasu {DomenaRepozitorija}Repository.cs. (npr. TecajRepository).
  - Unutar istog foldera napraviti interface I{DomenaRepozitorija}Repository.cs (npr. IZadatciRepository) kojeg će repozitorij implementirati.
- - {DomenaRepozitorija} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
+ - {DomenaRepozitorija} ima istu ulogu kao kod modela.
 
 Primjer za ZadatciRepository.cs i IZadatciRepository.cs:
  - IZadatciRepository.cs
@@ -141,7 +145,7 @@ Primjer dodavanje postavke mapiranja za Zadatak -> ZadatakDto i obratno (Datotek
 ## Service layer
  - Unutar foldera "TeachABit.Service/Services/{DomenaServisa}" napraviti klasu {DomenaServisa}Service.cs. (npr. ZadatciService).
  - Unutar istog foldera napraviti interface I{DomenaServisa}Service.cs (npr. IZadatciService) kojeg će servis implementirati.
- - {DomenaServisa} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista).
+ - {DomenaServisa} ima istu ulogu kao kod modela.
 
 Primjer za ZadatciService.cs i IZadatciService:
  - IZadatciService.cs
@@ -160,7 +164,7 @@ Primjer za ZadatciService.cs i IZadatciService:
  }
 ```
  - ZadatciService.cs
-    - svaki servis mora kroz konstruktor stvoriti polje _{domenaRepozitorija}Repository kako bi imao pristup repozitoriju na sljedeći način:
+    - svaki servis mora kroz konstruktor stvoriti polje "_{domenaRepozitorija}Repository" kako bi imao pristup repozitoriju na sljedeći način:
 ```c#
  public class ZadatciService(IZadatciRepository zadatciRepository, IMapper mapper) : IZadatciService
  {
@@ -199,7 +203,7 @@ Primjer za ZadatciService.cs i IZadatciService:
 
 ## Controller layer
  - Unutar foldera "TeachABit.Service/Controllers" napraviti klasu {DomenaKontrolera}Controller.cs. (npr. ZadatciController.cs).
- - {DomenaKontrolera} ima istu ulogu kao kod modela, ali je u **množini**. (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
+ - {DomenaKontrolera} ima istu ulogu kao kod modela (ne mora nužno biti ista, ali trebala bi pratiti imena domena servisa tako da su kontroleri i servisi vezani 1-1).
  - Uloga kontrolera je samo da poziva servis, on ne smije imati nikakvu takozvanu "poslovnu logiku".
  - Svaki kontroler mora nasljeđivati BaseController
  - Svaka metoda kontrolera vraća Task<IActionService> ili samo IActionService ako ne poziva asinkrone metode
