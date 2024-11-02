@@ -1,9 +1,9 @@
 # Programsko inženjerstvo ak.god 2023./2024
+## Sveučilište u Zagrebu
+## Fakultet elektrotehnike i računarstva
 # TeachABit
 
-Grupa: G12.1
-
-Tim:
+Tim: <G12.1>
 | Članovi           | Uloge             |
 |:------------------|:------------------|
 | Dorijan Jančić    | Devops            |
