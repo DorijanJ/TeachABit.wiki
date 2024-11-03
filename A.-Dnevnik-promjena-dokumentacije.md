@@ -7,3 +7,4 @@
 | 0.5  | Stvorena stranica "Prikaz aktivnosti grupe" | Dorijan Jančić | 23.10.2024 |
 | 0.6  | Stvorena stranica "Backend upute" | Matej Jurišić | 28.10.2024 |
 | 0.7  | Stvorena stranica "Analiza zahtjeva" | Dorijan Jančić | 28.10.2024 |
+| 0.8  | Stvorena stranica "Github workflow" | Matej Jurišić | 22.10.2024 |
