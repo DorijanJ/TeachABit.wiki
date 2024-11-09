@@ -8,3 +8,6 @@
 | 0.6  | Stvorena stranica "Backend upute" | Matej Jurišić | 28.10.2024 |
 | 0.7  | Stvorena stranica "Analiza zahtjeva" | Dorijan Jančić | 28.10.2024 |
 | 0.8  | Stvorena stranica "Github workflow" | Matej Jurišić | 22.10.2024 |
+| 0.9  | Dopunjena stranica "Opis projektnog zadatka" | Dorijan Jančić | 9.11.2024 |
+| 0.10 | Dopunjena stranica "Specifikacija programske potpore" | Dorijan Jančić | 9.11.2024 |
+| 0.11 | Stvorena stranica "Arhitektura i dizajn sustava" | Dorijan Jančić | 9.11.2024 |
