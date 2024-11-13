@@ -11,3 +11,4 @@
 | 0.9  | Dopunjena stranica "Opis projektnog zadatka" | Dorijan Jančić | 9.11.2024 |
 | 0.10 | Dopunjena stranica "Specifikacija programske potpore" | Dorijan Jančić | 9.11.2024 |
 | 0.11 | Stvorena stranica "Arhitektura i dizajn sustava" | Dorijan Jančić | 9.11.2024 |
+| 0.12 | Dopunjena stranica "Arhitektura i dizajn sustava" | Dorijan Jančić, Matej Jurišić | 13.11.2024 |
