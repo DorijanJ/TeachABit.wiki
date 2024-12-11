@@ -9,7 +9,7 @@ Tim: <G12.1>
 | Dorijan Jančić    | Devops            |
 | Matej Jurišić     | Full stack        |
 | Ivan Mitar        | Frontend          |
-| Dino Gabrić       | Frontend          |
+| Dino Gabrić       | Senior Memer      |
 | Martin Vidmar     | Frontend, Dizajn  |
 | Mateo Toić        | Backend           |
 | Tomislav Sesar    | Backend           |
