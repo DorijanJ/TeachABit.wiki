@@ -13,3 +13,8 @@
 | 0.11 | Stvorena stranica "Arhitektura i dizajn sustava" | Dorijan Jančić | 9.11.2024 |
 | 0.12 | Dopunjena stranica "Arhitektura i dizajn sustava" | Dorijan Jančić, Matej Jurišić | 13.11.2024 |
 | 1.1  | Preprava stranica "Specifikacija zahtjeva sustava" | Dorijan Jančić | 12.12.2024 |
+| 1.2  | Stvorena stranica: "Arhitektura komponenata i razmještaja" | Dorijan Jančić | 1.1.2025 |
+| 1.3  | Stvorena stranica: "Ispitivanje programskog rješenja" | Dorijan Jančić | 1.1.2025. |
+| 1.4  | Stvorena stranica: "Tehnologije za implementaciju aplikacije" | Dorijan Jančić | 1.1.2025. |
+| 1.5  | Stvorena stranica: "Upute za puštanje u pogon" | Dorijan Jančić | 1.1.2025. |
+| 1.6  | Stvorena stranica: "Zaključak i budući rad" | Dorijan Jančić | 1.1.2025. |
