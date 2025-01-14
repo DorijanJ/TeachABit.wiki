@@ -41,6 +41,11 @@
 * Prisustovali: M. Vidmar, T. Sesar, T. Sesar, D. Jančić
 >* Revizija projekta
 
+8. sastanak
+* Datum: 16. prosinca 2024.
+* Prisustovali: D. Gabrić, I. Mitar, M. Vidmar, M. Jurišić, M. Toić, T. Sesar, D. Jančić
+>* Lock in
+
 # Tablica aktivnosti
 
 ### Dokumentacija
