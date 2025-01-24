@@ -75,7 +75,7 @@
 |Dijagram aktivnosti              | D. Jančić |
 |Dijagram komponenti              | D. Jančić |
 |Korištene tehnologije i alati    | D. Jančić |
-|Ispitivanje programskog rješenja ||
+|Ispitivanje programskog rješenja | D. Jančić, T. Sesar |
 |Dijagram razmještaja             | D. Jančić |
 |Upute za puštanje u pogon        | D. Jančić |
 |Dnevnik sastajanja               | D. Jančić |
