@@ -38,7 +38,7 @@
 
 7. sastanak
 * Datum: 16. prosinca 2024.
-* Prisustovali: M. Vidmar, T. Sesar, T. Sesar, D. Jančić
+* Prisustovali: M. Vidmar, T. Sesar, D. Jančić
 >* Revizija projekta
 
 8. sastanak
