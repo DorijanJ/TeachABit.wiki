@@ -46,6 +46,16 @@
 * Prisustovali: D. Gabrić, I. Mitar, M. Vidmar, M. Jurišić, M. Toić, T. Sesar, D. Jančić
 >* Lock in
 
+9. sastanak
+* Datum: 20. siječnja 2024.
+* Prisustovali: D. Gabrić, I. Mitar, M. Vidmar, M. Jurišić, M. Toić, T. Sesar, D. Jančić
+>* Završno planiranje, podijela poslova
+
+10. sastanak
+* Datum: 24. siječnja 2024.
+* Prisustovali: D. Gabrić, I. Mitar, M. Vidmar, M. Jurišić, M. Toić, T. Sesar, D. Jančić
+>* Implementiranje završnih funkcionalnosti, izada dokumentacije
+
 # Tablica aktivnosti
 
 ### Dokumentacija
