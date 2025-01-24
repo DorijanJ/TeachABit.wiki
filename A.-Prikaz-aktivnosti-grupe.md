@@ -75,7 +75,7 @@
 |Dijagram aktivnosti              | D. Jančić |
 |Dijagram komponenti              | D. Jančić |
 |Korištene tehnologije i alati    | D. Jančić |
-|Ispitivanje programskog rješenja | D. Jančić, T. Sesar |
+|Ispitivanje programskog rješenja | D. Jančić, T. Sesar, M. Jurišić |
 |Dijagram razmještaja             | D. Jančić |
 |Upute za puštanje u pogon        | D. Jančić |
 |Dnevnik sastajanja               | D. Jančić |
@@ -95,3 +95,4 @@
 |Backend slanje maila             | M. Jurišić |
 |Backend slike                    | M. Jurišić |
 |Postavljanje poslužitelja        | D. Jančić |
+
