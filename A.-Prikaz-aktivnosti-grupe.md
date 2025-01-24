@@ -71,15 +71,15 @@
 |Arhitektura i dizajn sustava     | D. Jančić, M. Jurišić |
 |Baza podataka                    | D. Jančić |
 |Dijagram razreda                 | D. Jančić, M. Jurišić |
-|Dijagram stanja                  ||
-|Dijagram aktivnosti              ||
-|Dijagram komponenti              ||
-|Korištene tehnologije i alati    ||
+|Dijagram stanja                  | D. Jančić |
+|Dijagram aktivnosti              | D. Jančić |
+|Dijagram komponenti              | D. Jančić |
+|Korištene tehnologije i alati    | D. Jančić |
 |Ispitivanje programskog rješenja ||
-|Dijagram razmještaja             ||
-|Upute za puštanje u pogon        ||
+|Dijagram razmještaja             | D. Jančić |
+|Upute za puštanje u pogon        | D. Jančić |
 |Dnevnik sastajanja               | D. Jančić |
-|Zaključak i budući rad           ||
+|Zaključak i budući rad           | D. Jančić |
 |Popis literature                 | D. Jančić |
 
 ### Praktično
