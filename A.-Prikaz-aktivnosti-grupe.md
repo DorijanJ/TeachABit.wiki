@@ -95,4 +95,6 @@
 |Backend slanje maila             | M. Jurišić |
 |Backend slike                    | M. Jurišić |
 |Postavljanje poslužitelja        | D. Jančić |
-
+|Frontend radionice        | D. Gabrić |
+|Frontend tečajevi        | I. Mitar |
+|Frontend tečajevi        | M. Vidmar |
