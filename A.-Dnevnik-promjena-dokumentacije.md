@@ -18,4 +18,5 @@
 | 1.4  | Stvorena stranica: "Tehnologije za implementaciju aplikacije" | Dorijan Jančić | 1.1.2025. |
 | 1.5  | Stvorena stranica: "Upute za puštanje u pogon" | Dorijan Jančić | 1.1.2025. |
 | 1.6  | Stvorena stranica: "Zaključak i budući rad" | Dorijan Jančić | 1.1.2025. |
-| 1.7  | Dopunjena stranica: "Zaključak i budući rad" | Dorijan Jančić | 24.1.2025. |
+| 1.x  | Dopunjena stranica: "Upute za puštanje u pogon" | Dorijan Jančić | 15.1.2025 |
+| 1.x  | Dopunjena stranica: "Zaključak i budući rad" | Dorijan Jančić | 24.1.2025. |
